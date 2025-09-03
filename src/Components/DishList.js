@@ -1,10 +1,14 @@
 import dishes from "../data";
-export function DishList({ minPrice, maxPrice, category }) {
+import { FilterData } from "../App";
+import { useContext } from "react";
+export function DishList() {
+
+  const {state}=useContext(FilterData)
   let filteredDishes = dishes.filter(
     (dish) =>
-      dish.price >= minPrice &&
-      dish.price <= maxPrice &&
-      (category === "all" || dish.category === category)
+      dish.price >= state.minPrice &&
+      dish.price <= state.maxPrice &&
+      (state.category === "all" || dish.category === state.category)
   );
   return (
     <section className="dishes">

@@ -1,5 +1,7 @@
-
+import { useContext } from "react";
+import { FilterData } from "../App";
 export function CategoryFilter({categorySelected,categoryHandler}) {
+  const {state,dispatch}=useContext(FilterData)
     const categories = [
     "all",
     "burger",
@@ -20,8 +22,8 @@ export function CategoryFilter({categorySelected,categoryHandler}) {
               type="radio"
               name="category"
               value={category}
-              checked={category===categorySelected}
-              onChange={categoryHandler}
+              checked={category===state.category}
+              onChange={(e)=>{dispatch({type:"changeCategory",payload:e.target.value})}}
             />
             {category}
           </label>

@@ -1,42 +1,37 @@
-import { useState } from "react";
+import { createContext, useState,useReducer, act } from "react";
 import { PriceFilter } from "./Components/PriceFilter";
 import { DishList } from "./Components/DishList";
 import { CategoryFilter } from "./Components/CategoryFilter";
 
-// const categories = [
-//   "all",
-//   "burger",
-//   "hot dog",
-//   "sandwich",
-//   "fries",
-//   "topping",
-//   "drink",
-//   "extra",
-// ];
+export const FilterData=createContext()
+function reducer(state, action) {
+  if (action.type === "minimize") return { ...state, minPrice: action.payload };
+  else if (action.type === "maximize")
+    return { ...state, maxPrice: action.payload };
+  else if(action.type==="changeCategory")
+    return {...state,category:action.payload}
+  else return state
+}
+
 
 function App() {
-  const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(9);
-  const [categorySelected, setCategorySelected] = useState("all");
-
-  const minHandler = (e) => setMinPrice(e.target.value);
-  const maxHandler = (e) => setMaxPrice(e.target.value);
-  const categoryHandler=(e) => setCategorySelected(e.target.value);
+  const [state, dispatch] = useReducer(reducer, {minPrice:0,maxPrice:9,category:"all"});
   return (
-    <main>
-      <section className="filters">
-        <h1>Burger Place</h1>
-        <h2>Filters</h2>
-        <fieldset>
-          <legend>Price</legend>
-          <PriceFilter name="minPrice" value={minPrice} handler={minHandler} />
-          <PriceFilter name="maxPrice" value={maxPrice} handler={maxHandler} />
-        </fieldset>
-        <CategoryFilter categorySelected={categorySelected} categoryHandler={categoryHandler}/>
-      </section>
+    <FilterData.Provider value={{state,dispatch}}>
+      <main>
+        <section className="filters">
+          <h1>Burger Place</h1>
+          <h2>Filters</h2>
+          <fieldset>
+            <legend>Price</legend>
+            <PriceFilter />
+          </fieldset>
+          <CategoryFilter/>
+        </section>
 
-      <DishList minPrice={minPrice} maxPrice={maxPrice} category={categorySelected} />
-    </main>
+        <DishList />
+      </main>
+    </FilterData.Provider>
   );
 }
 
